@@ -11,6 +11,8 @@ public class wasd3D : MonoBehaviour
     public bool grounded = false;
     public float jumpForce = 50f;
     public KeyCode jumpKey;
+
+    public Animator myAnimator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     void Awake()
@@ -25,6 +27,7 @@ public class wasd3D : MonoBehaviour
     void Start()
     {
         myRB = GetComponent<Rigidbody>();
+        myAnimator = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
@@ -37,6 +40,15 @@ public class wasd3D : MonoBehaviour
         {
             jumped = true;
         }
+
+        myAnimator.SetFloat("speed", myRB.linearVelocity.magnitude);
+
+        Debug.DrawRay(transform.position, myRB.linearVelocity, Color.cyan);
+        Debug.DrawRay(transform.position + Vector3.up, transform.forward*3f, Color.blue);
+
+        float relativeDirection = Vector3.Dot(myRB.linearVelocity.normalized, transform.forward);
+        Debug.Log("Relative Direction: " + relativeDirection);
+        myAnimator.SetFloat("lookDot", relativeDirection);
     }
 
     void FixedUpdate()
